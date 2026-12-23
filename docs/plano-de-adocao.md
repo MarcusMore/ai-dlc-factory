@@ -27,5 +27,5 @@
 | Gate | Momento | O que será decidido |
 | --- | --- | --- |
 | GATE-1 | Aprovado em 2026-12-23 | Este plano e o projeto piloto |
-| GATE-2 | Fim do passo 1 | Levar a conversão para o `main` |
+| GATE-2 | Aprovado em 2026-12-23 | Levar a conversão para o `main` |
 | GATE-3 | Antes de publicar algo do piloto | A versão que vai para produção |

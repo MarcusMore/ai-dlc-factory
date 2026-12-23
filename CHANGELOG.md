@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (em revisão)
+## 0.2.0 (2026-12-23)
 - O repositório passa a ser um complemento do aidlc-workflows 2.12.0, da AWS.
 - Novo instalador, `instalar.mjs`, com as regras do prompt mestre e a confirmação de comandos de produção e destrutivos.
 - Testes no Linux e no Windows com o `aidlc` real.
