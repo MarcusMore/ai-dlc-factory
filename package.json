@@ -1,0 +1,14 @@
+{
+  "name": "ai-dlc-factory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-DLC Software Factory: agentes, regras e governança",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "aidlc": "node tools/aidlc.mjs",
+    "status": "node tools/aidlc.mjs status",
+    "validate": "node tools/aidlc.mjs validate",
+    "test:harness": "node --test tests/harness/*.test.mjs"
+  }
+}
