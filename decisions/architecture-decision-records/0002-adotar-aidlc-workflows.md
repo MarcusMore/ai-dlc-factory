@@ -1,6 +1,6 @@
 # ADR-0002: Adotar o aidlc-workflows da AWS
 
-- **Status:** ACEITA. Substitui a ADR-0001 quando a adoção for concluída
+- **Status:** ACEITA. Substitui a ADR-0001
 - **Data:** 2026-12-23
 - **Decidido por:** Marcus, no cartão de decisão do diagnóstico inicial
 
@@ -36,13 +36,18 @@ Não foi testado: o fluxo completo com um modelo real, a qualidade das entregas,
 | Execução adaptativa | 11 perfis, do `express` ao `enterprise` | Coberto |
 | Gate 1 | Aprovação por etapa e bloqueio de código sem plano aprovado, exceto em `express` e `poc` | Coberto, com configuração |
 | Gate 2 | Aprovação por etapa | Complementar com uma regra |
-| Gate 3 | Aprovação na etapa de deploy, sem bloqueio específico | Complementar com um hook |
+| Gate 3 | Aprovação na etapa de deploy, sem bloqueio específico | Complementar com confirmação obrigatória |
 | Contexto persistente e auditoria | Estado e auditoria em `aidlc/`, no Git | Coberto |
 | Aprendizado entre ciclos | Regras gravadas em `aidlc/spaces/default/memory/` | Coberto |
 | Métricas de entrega e de produto | Resumo de duração e etapas | Parcial |
 
 ## Decisão
-Usar o aidlc-workflows como base, na versão 2.12.0 fixada. Da nossa base ficam só os complementos: as regras do prompt mestre, escritas nos arquivos de memória dele, e um hook para produção e comandos destrutivos. Os 11 agentes, os quatro comandos, os modelos e a ferramenta de governança são retirados, para não haver dois processos concorrentes.
+Usar o aidlc-workflows como base, na versão 2.12.0 fixada. Da nossa base ficam só os complementos: as regras do prompt mestre, escritas nos arquivos de memória dele, e a confirmação obrigatória de comandos de produção e destrutivos. Os 11 agentes, os quatro comandos, os modelos e a ferramenta de governança são retirados, para não haver dois processos concorrentes.
+
+### Ajuste feito na conversão
+A decisão previa um hook para produção e comandos destrutivos. Ele foi trocado por regras `ask` nas permissões do Claude Code. Nos testes, elas pediram confirmação até no modo que dispensa permissões e em uma pasta ainda não confiável, casos em que o hook não ajudaria. A lista reconhece comandos conhecidos, não toda forma possível de publicar.
+
+No Windows, o Claude Code também pode usar a ferramenta PowerShell. O bloqueio do aidlc-workflows só observa a ferramenta Bash, então o complemento desliga a PowerShell e exige o Git para Windows, que traz o Bash.
 
 ## Consequências
 - A AWS mantém o motor. Atualizações são escolhidas por nós, com teste antes.

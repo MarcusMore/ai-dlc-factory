@@ -1,0 +1,14 @@
+{
+  "env": { "CLAUDE_CODE_USE_POWERSHELL_TOOL": "0" },
+  "confirmar": [
+    "terraform apply*", "terraform destroy*", "tofu apply*", "tofu destroy*", "pulumi up*", "pulumi destroy*",
+    "cdk deploy*", "cdk destroy*", "npx cdk deploy*", "npx cdk destroy*", "sam deploy*", "kubectl apply*",
+    "kubectl delete*", "helm install*", "helm upgrade*", "helm uninstall*", "vercel*--prod*",
+    "npx vercel*--prod*", "netlify deploy*--prod*", "npx netlify deploy*--prod*", "fly deploy*", "flyctl deploy*",
+    "firebase deploy*", "npx firebase deploy*", "gcloud * deploy*", "aws * delete-*", "aws * deploy*",
+    "aws * update-*", "wrangler deploy*", "npx wrangler deploy*", "forge script*--broadcast*",
+    "npx hardhat*--network*", "npm publish*", "pnpm publish*", "docker push*", "prisma migrate reset*",
+    "npx prisma migrate reset*", "npx prisma migrate deploy*", "dropdb*", "*DROP TABLE*", "*DROP DATABASE*",
+    "*drop table*", "*drop database*", "git push*--force*", "git push* -f*", "git reset --hard*"
+  ]
+}

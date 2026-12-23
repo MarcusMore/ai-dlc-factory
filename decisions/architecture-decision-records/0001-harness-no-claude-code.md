@@ -1,6 +1,6 @@
 # ADR-0001: Harness nativo do Claude Code
 
-- **Status:** ACEITA até a conclusão da adoção prevista na ADR-0002
+- **Status:** SUBSTITUÍDA pela [ADR-0002](0002-adotar-aidlc-workflows.md)
 - **Data:** 2026-12-23
 - **Decidido por:** Claude, ao executar o passo 1 do plano aprovado por Marcus. Pode ser revista por Marcus.
 

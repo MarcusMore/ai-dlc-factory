@@ -1,21 +1,13 @@
----
-phase: INCEPTION
-owner: product-manager
-reviewers: architect, business-analyst
-status: IN_PROGRESS
----
-# Relatório da Inception
+# Diagnóstico inicial
 
-> Resumo para a decisão do GATE-1. Deve caber em uma leitura de cinco minutos.
-
-## Diagnóstico inicial
+> Registro histórico, de 2026-12-23. A situação atual está no [plano de adoção](plano-de-adocao.md).
 
 Validado por Marcus em 2026-12-23, com a escolha de **adotar o aidlc-workflows da AWS**. Ver a [ADR-0002](../decisions/architecture-decision-records/0002-adotar-aidlc-workflows.md). Profundidade MEDIUM: a fábrica executa comandos dentro de outros repositórios, então complexidade, segurança e operação receberam nota 2.
 
-### Entendimento da intenção
+## Entendimento da intenção
 Marcus quer um ambiente em que agentes de IA assumam o trabalho de engenharia, da ideia à operação, enquanto ele decide a direção e os pontos críticos. O primeiro produto da fábrica é ela mesma, e o primeiro usuário é Marcus.
 
-### Problema identificado
+## Problema identificado
 Marcus relatou dois problemas:
 
 1. **O contexto se perde entre conversas.** Decisões e o ponto em que o trabalho parou não chegam à conversa seguinte.
@@ -23,7 +15,7 @@ Marcus relatou dois problemas:
 
 A base publicada hoje ajuda pouco nos dois. Ela mostra a situação ao abrir uma sessão, mas não registra onde o trabalho parou. Ela também só funciona dentro do próprio repositório.
 
-### Oportunidade de negócio
+## Oportunidade de negócio
 Retomar qualquer projeto de onde parou e levar mudanças pequenas até o fim com poucas intervenções. O ganho esperado é tempo de Marcus. Ainda não há valor medido, então nenhum número é prometido aqui.
 
 **Já existe uma alternativa pronta.** A AWS mantém o [aidlc-workflows](https://github.com/awslabs/aidlc-workflows), aberto (licença MIT-0) e compatível com o Claude Code.
@@ -41,7 +33,7 @@ A comparação vem da documentação. O aidlc-workflows ainda não havia sido te
 
 **Recomendação original, não escolhida:** seguir com a fábrica própria, enxuta e focada nos dois problemas, usando o projeto da AWS como referência. Ela já segue o prompt mestre e é pequena o bastante para ser mantida por uma pessoa. Se o piloto não mostrar melhora nos dois problemas, a adoção do aidlc-workflows volta à mesa.
 
-### Hipóteses iniciais
+## Hipóteses iniciais
 | Hipótese | Como confirmar |
 | --- | --- |
 | Um registro curto de onde o trabalho parou, lido no início de cada sessão, evita explicar de novo | Abrir cinco sessões novas no piloto e contar quantas exigiram nova explicação |
@@ -49,14 +41,14 @@ A comparação vem da documentação. O aidlc-workflows ainda não havia sido te
 | Um fluxo curto para mudanças simples acelera sem perder controle | Comparar mudanças simples no fluxo curto e no completo |
 | Marcus quer usar a fábrica em mais de um repositório | Perguntar a Marcus |
 
-### Perguntas em aberto
+## Perguntas em aberto
 1. Em qual projeto real faremos o piloto?
 2. Em que parte do trabalho a lentidão mais pesa: entender o que fazer, escrever, testar ou publicar?
 3. Onde Marcus usa o Claude Code: no computador, na nuvem ou nos dois? Isso define como os bloqueios funcionam.
 4. Há limite de gasto com IA? Vários agentes em paralelo consomem mais.
 
-### Proposta de MVP
-Com a adoção do aidlc-workflows, a retomada, o fluxo expresso e a instalação já vêm prontos. O plano atualizado está em [workflow-plan.md](../docs/workflow-plan.md). O texto abaixo registra a proposta original.
+## Proposta de MVP
+Com a adoção do aidlc-workflows, a retomada, o fluxo expresso e a instalação já vêm prontos. O plano atualizado está em [plano-de-adocao.md](plano-de-adocao.md). O texto abaixo registra a proposta original.
 
 **Objetivo:** Marcus instala a fábrica em um projeto real, conclui uma mudança pequena de ponta a ponta e retoma o trabalho em outra conversa sem explicar tudo de novo.
 
@@ -71,7 +63,7 @@ Com a adoção do aidlc-workflows, a retomada, o fluxo expresso e a instalação
 
 **Critérios de sucesso propostos:** cinco retomadas em cinco sem nova explicação, e uma mudança real concluída com evidências. A meta de velocidade será definida depois da primeira medição.
 
-### Riscos iniciais
+## Riscos iniciais
 | Risco | Impacto | Mitigação |
 | --- | --- | --- |
 | O processo deixar o trabalho mais lento | Alto | Fluxo expresso e medição desde o piloto |
@@ -80,24 +72,3 @@ Com a adoção do aidlc-workflows, a retomada, o fluxo expresso e a instalação
 | Registro de contexto desatualizado levar a decisões erradas | Médio | Registro curto, com data, conferido contra o repositório |
 | Custo de vários agentes | Médio | Acionar só os papéis necessários e medir o uso |
 | A fábrica alterar um repositório importante | Médio | Trabalhar em branch e instalar sem sobrescrever arquivos |
-
-**Observação de governança:** a base foi criada no passo 1 do plano que Marcus aprovou, como preparação do harness, antes deste GATE-1. Como a fábrica é o próprio produto, o bloqueio automático não cobre os arquivos dela. Nenhuma funcionalidade do MVP será implementada antes do GATE-1.
-
-### Próximos passos da Inception
-1. Marcus aprova o plano de adoção e escolhe o projeto piloto.
-2. O repositório é convertido e o piloto começa.
-
-## Para decidir no GATE-1
-### Visão do produto
-
-### Escopo do MVP
-
-### Arquitetura proposta
-
-### Stack tecnológica
-
-### Principais riscos
-
-### Units planejadas
-
-### Critérios de sucesso
