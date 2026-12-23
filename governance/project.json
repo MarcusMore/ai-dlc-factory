@@ -1,1 +1,13 @@
-{ "name": null, "depth": null, "classification": null }
+{
+  "name": "AI-DLC Software Factory",
+  "depth": "MEDIUM",
+  "classification": {
+    "functional": 2,
+    "technical": 2,
+    "financial": 1,
+    "security": 2,
+    "data": 1,
+    "operational": 2,
+    "reversibility": 1
+  }
+}
