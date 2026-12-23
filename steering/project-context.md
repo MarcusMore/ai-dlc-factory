@@ -12,8 +12,7 @@ A própria AI-DLC Software Factory. O primeiro usuário é Marcus. Diagnóstico 
 | A responsabilidade final e as decisões dos gates são de Marcus | Prompt mestre de Marcus | 2026-12-23 |
 | Hoje não existe um ambiente AI-DLC, e quem sofre com isso é Marcus | Resposta de Marcus | 2026-12-23 |
 | O que mais trava é manter o contexto entre conversas e o desenvolvimento lento | Resposta de Marcus | 2026-12-23 |
-
-A leitura de que o primeiro produto é a própria fábrica foi apresentada a Marcus em 2026-12-23. Marcus respondeu à pergunta seguinte sem corrigi-la, mas ainda não a confirmou de forma explícita.
+| O diagnóstico foi validado, e a base será o aidlc-workflows da AWS (ADR-0002) | Escolha de Marcus no cartão de decisão | 2026-12-23 |
 
 ## Restrições
 Nenhuma informada até agora (tecnologia, orçamento, prazo ou regulação).

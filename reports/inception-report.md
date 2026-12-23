@@ -10,7 +10,7 @@ status: IN_PROGRESS
 
 ## Diagnóstico inicial
 
-Versão de 2026-12-23, aguardando a validação de Marcus. Profundidade MEDIUM: a fábrica executa comandos dentro de outros repositórios, então complexidade, segurança e operação receberam nota 2.
+Validado por Marcus em 2026-12-23, com a escolha de **adotar o aidlc-workflows da AWS**. Ver a [ADR-0002](../decisions/architecture-decision-records/0002-adotar-aidlc-workflows.md). Profundidade MEDIUM: a fábrica executa comandos dentro de outros repositórios, então complexidade, segurança e operação receberam nota 2.
 
 ### Entendimento da intenção
 Marcus quer um ambiente em que agentes de IA assumam o trabalho de engenharia, da ideia à operação, enquanto ele decide a direção e os pontos críticos. O primeiro produto da fábrica é ela mesma, e o primeiro usuário é Marcus.
@@ -33,13 +33,13 @@ Retomar qualquer projeto de onde parou e levar mudanças pequenas até o fim com
 | Tamanho | 11 agentes, 3 fases, 4 comandos | 14 agentes, 5 fases, 33 etapas |
 | Aderência ao prompt mestre | Direta | Parcial, exige adaptação |
 | Contexto entre conversas | A construir | Tem estado persistente e trilha de auditoria |
-| Código antes da aprovação | Bloqueado por hook, em pasta confiável | Há aprovações por etapa. A documentação lida não descreve um bloqueio por hook |
+| Código antes da aprovação | Bloqueado por hook, em pasta confiável | Bloqueado por hook até o plano de código ser aprovado (corrigido após o teste) |
 | Manutenção | Nossa | Da AWS |
 | Maturidade | Base publicada hoje, sem uso real | Versão 2.12, atualizada em 2026-12-23, com cerca de 6,8 mil estrelas no GitHub |
 
-A comparação vem da documentação. O aidlc-workflows não foi instalado nem testado.
+A comparação vem da documentação. O aidlc-workflows ainda não havia sido testado quando ela foi escrita. O teste de 2026-12-23 corrigiu a linha sobre bloqueio de código, que subestimava a ferramenta.
 
-**Recomendação:** seguir com a fábrica própria, enxuta e focada nos dois problemas, usando o projeto da AWS como referência. Ela já segue o prompt mestre e é pequena o bastante para ser mantida por uma pessoa. Se o piloto não mostrar melhora nos dois problemas, a adoção do aidlc-workflows volta à mesa.
+**Recomendação original, não escolhida:** seguir com a fábrica própria, enxuta e focada nos dois problemas, usando o projeto da AWS como referência. Ela já segue o prompt mestre e é pequena o bastante para ser mantida por uma pessoa. Se o piloto não mostrar melhora nos dois problemas, a adoção do aidlc-workflows volta à mesa.
 
 ### Hipóteses iniciais
 | Hipótese | Como confirmar |
@@ -56,6 +56,8 @@ A comparação vem da documentação. O aidlc-workflows não foi instalado nem t
 4. Há limite de gasto com IA? Vários agentes em paralelo consomem mais.
 
 ### Proposta de MVP
+Com a adoção do aidlc-workflows, a retomada, o fluxo expresso e a instalação já vêm prontos. O plano atualizado está em [workflow-plan.md](../docs/workflow-plan.md). O texto abaixo registra a proposta original.
+
 **Objetivo:** Marcus instala a fábrica em um projeto real, conclui uma mudança pequena de ponta a ponta e retoma o trabalho em outra conversa sem explicar tudo de novo.
 
 | Entra | Problema que ataca |
@@ -82,9 +84,8 @@ A comparação vem da documentação. O aidlc-workflows não foi instalado nem t
 **Observação de governança:** a base foi criada no passo 1 do plano que Marcus aprovou, como preparação do harness, antes deste GATE-1. Como a fábrica é o próprio produto, o bloqueio automático não cobre os arquivos dela. Nenhuma funcionalidade do MVP será implementada antes do GATE-1.
 
 ### Próximos passos da Inception
-1. Marcus valida ou corrige este diagnóstico e escolhe entre a fábrica própria e o aidlc-workflows.
-2. Os agentes especializados elaboram e revisam visão, requisitos, critérios, arquitetura, segurança e Units.
-3. O GATE-1 é apresentado para a decisão de Marcus.
+1. Marcus aprova o plano de adoção e escolhe o projeto piloto.
+2. O repositório é convertido e o piloto começa.
 
 ## Para decidir no GATE-1
 ### Visão do produto
